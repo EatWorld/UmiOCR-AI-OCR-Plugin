@@ -39,18 +39,16 @@
 | **魔搭 (ModelScope)** | Qwen/Qwen3-VL-235B-A22B-Instruct **（强烈推荐）** | 阿里达摩院开源平台，模型丰富，免费使用|
 | **腾讯混元 (Hunyuan)** | hy-vision-2.0-instruct | 腾讯自研多模态模型，支持图片理解，OpenAI兼容协议 |
 | **Mistral AI** | mistral-ocr-4-0 (mistral-ocr-latest) | 欧洲AI公司，视觉模型优秀，免费使用|
+| **面壁智能 (ModelBest)** | MiniCPM-OCR-1.0 | **文档解析专用模型**：识别文字、表格、公式、印章与版面，原生返回页面 Markdown 与**真实坐标块**，同步/异步双模式，坐标模式下无需本地检测，**强烈推荐** |
 | **浦源书生 (Intern)** | intern-s2-preview/intern-s1-pro/internvl3.5-241b-a28b | 学术界AI平台，多模态能力强，免费使用，其中intern-s2-preview/intern-s1-pro为**优秀OCR模型**，中文识别**非常优秀**，**十分推荐**|
 | **Kimi（月之暗面）** | kimi-k2.6/kimi-k2.5 | 月之暗面AI平台，支持视觉模型，长文本处理能力强，**支持自定义Base URL**|
 | **NVIDIA NIM** | moonshotai/kimi-k2.6 | NVIDIA高性能推理平台，视觉模型优秀，**支持自定义Base URL**|
-| **百度PaddleOCR系列** | V3/V6/VL-1.6 | 百度飞桨平台，支持多语言识别，高效准确解析文档内容，其中PaddleOCR-VL-1.6 为**顶尖OCR模型**，中外文识别**极其优秀**，**非常推荐**|
+| **百度PaddleOCR系列** | V3/V6/VL-1.6/VL-1.8 | 百度飞桨平台，支持多语言识别，高效准确解析文档内容。PaddleOCR-VL-1.8 为最新版（版面分析升级为 PP-DocLayoutV4，生僻字与单行文本识别精度明显提升，新增藏文、维吾尔文、蒙古文等 8 种少数民族文字），**非常推荐**；VL-1.6 仍保留可用|
 | **MinerU系列** | pipeline(默认)/vlm(推荐) /MinerU-HTML/MinerU 2.5系列（官网暂未上线，上线后支持直接调用） | 行业领先的文档解析服务商，尤其擅长处理非标准和复杂文档，拥有**顶尖OCR模型**，中外文识别**极其优秀**，**非常推荐**|
-| **面壁智能 (ModelBest)** | MiniCPM-OCR-1.0 | **文档解析专用模型**：识别文字、表格、公式、印章与版面，原生返回页面 Markdown 与**真实坐标块**，同步/异步双模式，坐标模式下无需本地检测，**强烈推荐** |
 | **小米MiMo** | mimo-v2.5 | 小米自研AI模型，支持图片理解，**支持专属Base URL**（Code套餐用户可使用 token-plan-cn.xiaomimimo.com）|
 | **Longcat AI** | LongCat-Flash-Chat/LongCat-Flash-Thinking | 美团旗下AI平台，兼容OpenAI和Anthropic API格式，每日免费Token额度 |
 | **Agnes** | agnes-2.0-flash | 兼容OpenAI API格式，支持视觉识别，响应速度快 |
 | **讯飞星辰 (MaaS)** | xoppaddleocrv16/xophunyuanocr | 讯飞开放平台MaaS服务，兼容OpenAI API格式，支持多模态视觉识别。注意模型名需用xop前缀格式 |
-| **OpenCode Go** | grok-4.5/glm-5.2/kimi-k3/deepseek-v4-pro/hy3 | OpenCode 低价订阅网关，OpenAI兼容协议，统一访问精选开源编程/视觉模型，**需选择支持图像输入的视觉模型** |
-| **OpenCode Zen** | kimi-k3/glm-5.2/deepseek-v4-pro/minimax-m3/hy3-free | OpenCode AI网关，OpenAI兼容协议，按量付费访问精选模型，**仅 chat/completions 接口的模型可用于OCR** |
 
 ### 🏠 本地服务商（离线识别）
 | 服务商 | 建议模型 | 特点 |
@@ -149,7 +147,7 @@
 6. 在局部设置中选择"输出格式"：
     - 仅文字：输出纯文本结果。
     - 文字+坐标：输出带位置坐标的文本。
-    - Markdown格式：以Markdown格式直接输出识别结果，保留标题、列表、表格等结构。PaddleOCR-VL-1.6和PP-StructureV3原生支持Markdown输出（PaddleOCR-V5原生不支持此功能）。
+    - Markdown格式：以Markdown格式直接输出识别结果，保留标题、列表、表格等结构。PaddleOCR-VL-1.6、PaddleOCR-VL-1.8和PP-StructureV3原生支持Markdown输出（PaddleOCR-V5原生不支持此功能）。
 7. 设置参数：
    - 裁剪边缘补白 ： 2 px
    - 最大识别框数 ： 30–100 （按图片复杂度与成本权衡）
@@ -328,29 +326,18 @@
    - `xophunyuanocr`（HunyuanOCR）
    - DeepSeek-OCR 暂不支持 API 调用
 
-### OpenCode Go
-1. 访问 [OpenCode 控制台](https://opencode.ai/auth) 订阅 Go（首月 $5，之后 $10/月）并复制 API 密钥
-2. 兼容 OpenAI API 格式（OpenAI-compatible），统一访问精选开源编程/视觉模型
-3. 默认API地址：`https://opencode.ai/zen/go/v1`（请求发送至 `https://opencode.ai/zen/go/v1/chat/completions`）
-4. 支持模型（需选择支持图像输入的视觉模型）：grok-4.5、glm-5.2、kimi-k3、kimi-k2.6、deepseek-v4-pro、mimo-v2.5、hy3 等
-5. 完整模型列表见 `https://opencode.ai/zen/go/v1/models`
-
-### OpenCode Zen
-1. 访问 [OpenCode 控制台](https://opencode.ai/auth) 登录 Zen，添加账单信息并复制 API 密钥（按量付费）
-2. 兼容 OpenAI API 格式（OpenAI-compatible），按量付费访问精选模型
-3. 默认API地址：`https://opencode.ai/zen/v1`（请求发送至 `https://opencode.ai/zen/v1/chat/completions`）
-4. **注意：仅 chat/completions 接口的模型可用于 OCR**；GPT/Claude/Gemini 等走 responses/messages 接口的模型暂不支持。可选视觉模型：kimi-k3、kimi-k2.6、glm-5.2、deepseek-v4-pro、minimax-m3、hy3-free 等
-5. 完整模型列表见 `https://opencode.ai/zen/v1/models`
-
 ### 百度飞桨OCR
 1. 访问 [AI Studio](https://aistudio.baidu.com/account/accessToken) 获取 Access Token
-2. 支持模型：PP-OCRv6 / PaddleOCR-VL-1.6 / PP-StructureV3
-3. 已切换为异步解析模式，只需填写 Token 即可使用
+2. 支持模型：PP-OCRv6 / PaddleOCR-VL-1.6 / PaddleOCR-VL-1.8 / PP-StructureV3
+3. 已切换为异步解析模式，只需填写 Token 即可使用（四个平台共用同一个 AI Studio Access Token，需分别在对应平台的「Token」栏填写）
 4. 每位用户每日对同一模型的解析上限为3000页，超出将返回429错误；可自行申请更多页数
+5. **PaddleOCR-VL-1.8 与 1.6 的区别**：1.8 是独立平台「PaddleOCR-VL-1.8 (在线)」，模型名 `PaddleOCR-VL-1.8`，走同一异步接口，返回 Markdown；版面分析升级为 PP-DocLayoutV4。局部设置中的「版面区域检测」「图表识别」「印章识别」「Markdown美化」「标题重分级」「表格合并」等参数对 1.6 和 1.8 同样生效。1.8 独有「版面几何矫正」开关：对拍照产生的倾斜、错切、透视畸变做矫正，处理截图时保持关闭即可。
+6. 模型每日限额按模型名分别计算，1.6 与 1.8 互不占用。
+7. **PaddleOCR-VL-1.8 排队较慢**：服务端先排队再处理，实测提交后约 3~15 分钟才开始识别（识别本身约 1 秒），同时提交的任务越多排队越久。插件对 1.8 的单个任务最多等待 30 分钟，识别时请耐心等待，不要重复点击。
 
 ### 面壁智能 (ModelBest)
 1. 访问 [面壁智能开放平台](https://platform.modelbest.ai/) 注册账号
-2. 在控制台的 API Keys 页面创建 **MAP API Key**，填入插件"面壁智能 API密钥"
+2. 在控制台的 [API Keys](https://platform.modelbest.ai/console) 页面创建 **MAP API Key**，填入插件"面壁智能 API密钥"
 3. 默认模型：MiniCPM-OCR-1.0（文档解析模型，识别文字/表格/公式/印章并返回版面坐标）
 4. 默认API地址：`https://api.modelbest.ai`（同步端点 `{地址}/v1/document-parse`，异步任务 `{地址}/v1/document-parse/jobs`）
 5. 特性说明：
@@ -452,6 +439,7 @@
 
 
 ## 📝 版本历史
+- **v3.2.0**：✨ **新增** - 新增「PaddleOCR-VL-1.8 (在线)」平台（[官方文档](https://ai.baidu.com/ai-doc/AISTUDIO/Qmx70b92q)）：接入 PaddleOCR-VL-1.8，版面分析升级为 PP-DocLayoutV4；新增「版面几何矫正」开关（`useLayoutDeform`）。PaddleOCR-VL-1.6 与 PP-StructureV3 平台保持不变，继续可用。
 - **v3.1.0**：🚀 **重大更新**
   - **新增面壁智能（ModelBest）平台支持**：接入其新一代在线文档解析模型 **MiniCPM-OCR-1.0**（[官方文档](https://platform.modelbest.ai/console/docs/models/document-parse)），识别文字、表格（HTML）、公式（LaTeX）、印章与版面结构。图片同步直出、超大图自动转异步任务轮询；原生返回真实坐标块，**"文字+坐标"模式无需本地检测**；局部设置提供「文档自适应旋转」「印章内容识别」开关。
   - **全局设置"模型"字段全面升级为下拉菜单，在线列表强制优先**：各平台模型列表通过 API 实时获取（Gemini 自动归位 models 端点并过滤可用模型、Ollama 走 /api/tags 无需密钥、其余按 OpenAI 兼容 /models）；**自定义 OpenAI 兼容平台（vLLM/One API/new-api/反代等）填写自定义地址后无需密钥即可拉取**；已成功拉取的平台仅使用在线列表 + 已存值 + 自定义，不再混入内置候选（未拉取过的平台以精选列表引导，**首次「应用修改」自动后台补拉**并即时热刷新替换）。已保存的旧模型值自动合并，升级不丢配置；选「自定义」仍可手填任意模型（详细步骤见 1.5 节）。
@@ -459,7 +447,7 @@
   - **核心界面优化**（Configs.qml 补丁，随维护者安装提供；原版核心为 Qt 默认样式）：模型下拉弹层限高约 12 行、加宽可拖动滚动条、长模型名自动折行、收起态过长名称中间省略、枚举匹配容错历史值首尾空白。
   - **书生平台（Intern）域名变更**：API 地址更新为 `https://discovery-api.intern-ai.org.cn/v1`（旧地址停用），注明 RPM 限额（生成模型 50 次/分钟、决策模型 200 次/分钟，所有 Key 共享额度），新增可自定义 API 地址项。
   - **其他**：修复 i18n.csv 表头异常导致简体中文/日语界面回落英文翻译；刷新各平台建议模型（硅基流动已下线模型更换为 PaddleOCR-VL-1.5 等）；修复 llama.cpp 无密钥被误报"API密钥不能为空"；PluginInfo 增加 version 字段。
-- **v3.0.8**：✨ **新增** - 添加 OpenCode Go 与 OpenCode Zen 平台支持（均为 OpenAI 兼容网关，默认地址 `https://opencode.ai/zen/go/v1` 与 `https://opencode.ai/zen/v1`，请求发送至 `{地址}/chat/completions`）。两者均复用 OpenAI 兼容协议，只需填写 API 密钥与模型名（需选择支持图像输入的视觉模型）即可使用。
+- **v3.0.8**：✨ **新增** - 添加 OpenCode Go / OpenCode Zen 平台支持（OpenAI 兼容网关，默认模型 grok-4.5 / kimi-k3，请求发送至 `{地址}/chat/completions`）。
 - **v3.0.7**：✨ **新增** - 新增「自定义OpenAI兼容 (Custom)」服务商（社区建议 [#35](https://github.com/EatWorld/UmiOCR-AI-OCR-Plugin/issues/35)）。可填写任意 OpenAI 兼容的 API 地址（如 vLLM、One API、new-api 中转、自建服务等），请求将发送到 `{API地址}/chat/completions`，API 密钥与模型名均可自定义。修复 i18n.csv 空行导致翻译表加载失败的问题。
 - **v3.0.6**：🚀 **重大更新** - 新增令牌桶速率限制（主动避免429限流）与API密钥池轮询（社区建议 #12）。全局设置新增"每分钟最大请求数"（0=不限制）；任意服务商的API密钥框支持填写多个密钥（逗号/分号/换行分隔）自动轮询；429重试改为指数退避。修复Linux/macOS下OCR返回空的问题（#28）：检测器不可用时自动回退AI直出，AI服务（如Ollama）始终被正常调用。
 - **v3.0.5**：🔧 **修复** - 修正讯飞星辰平台模型名：使用 xop 前缀格式（`xoppaddleocrv16`、`xophunyuanocr`），注明 DeepSeek-OCR 暂不支持 API 调用。

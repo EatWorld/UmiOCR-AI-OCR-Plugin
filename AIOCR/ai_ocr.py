@@ -1405,6 +1405,22 @@ class PaddleVL16Provider(BaseProvider):
             raise Exception(f"解析PaddleOCR-VL-1.6响应失败: {str(e)}")
 
 
+# PaddleOCR-VL-1.8 Provider (在线 - 异步解析模式)
+# 与 1.6 同一套 jobs API、同一返回结构（layoutParsingResults[].markdown.text）；
+# 版面分析升级为 PP-DocLayoutV4，新增 useLayoutDeform 页面几何矫正（见 _build_paddle_optional_payload）
+class PaddleVL18Provider(PaddleVL16Provider):
+    """PaddleOCR-VL-1.8在线服务提供商 - 异步解析模式"""
+
+    def get_default_model(self):
+        return "PaddleOCR-VL-1.8"
+
+    def parse_response(self, response_text):
+        try:
+            return super().parse_response(response_text)
+        except Exception as e:
+            raise Exception(str(e).replace("PaddleOCR-VL-1.6", "PaddleOCR-VL-1.8"))
+
+
 # PP-StructureV3 Provider (在线 - 异步解析模式)
 class PPStructureV3Provider(BaseProvider):
     """PP-StructureV3在线服务提供商 - 异步解析模式"""
@@ -1772,6 +1788,7 @@ class ProviderFactory:
             "mineru": MinerUProvider,
             "paddle": PaddleProvider,  # 新增：PaddleOCR Provider
             "paddle_vl_16": PaddleVL16Provider,  # 新增：PaddleOCR-VL-1.6 Provider
+            "paddle_vl_18": PaddleVL18Provider,  # PaddleOCR-VL-1.8（PP-DocLayoutV4 版面）
             "pp_structure_v3": PPStructureV3Provider,  # 新增：PP-StructureV3 Provider
             "longcat": LongcatProvider,  # 新增：Longcat AI Provider
             "agnes": AgnesProvider,  # 新增：Agnes Provider
@@ -2225,7 +2242,7 @@ class Api:
             api_base = self.global_config.get(f"{provider_name}_api_base", "")
 
             # PaddleOCR系列：旧版model字段存的是API URL，需跳过并使用默认模型名
-            if provider_name in ("paddle", "paddle_vl_16", "pp_structure_v3", "modelbest"):
+            if provider_name in ("paddle", "paddle_vl_16", "paddle_vl_18", "pp_structure_v3", "modelbest"):
                 if isinstance(model, str) and (model.startswith("http://") or model.startswith("https://") or model.startswith("/")):
                     model = ""
             
@@ -2238,7 +2255,7 @@ class Api:
                 return f"[Error] {provider_name} 的API密钥不能为空，请在设置中配置"
 
             if not model:
-                if provider_name in ("paddle", "paddle_vl_16", "pp_structure_v3", "modelbest"):
+                if provider_name in ("paddle", "paddle_vl_16", "paddle_vl_18", "pp_structure_v3", "modelbest"):
                     from .ai_ocr_config import get_provider_default_model
                     model = get_provider_default_model(provider_name)
                 if not model:
@@ -2266,7 +2283,7 @@ class Api:
             self.http_client = HTTPClient(timeout, proxy_url)
             
             # PaddleOCR系列也使用"并发识别数"(dual_max_workers)控制并发
-            if provider_name in ("paddle", "paddle_vl_16", "pp_structure_v3"):
+            if provider_name in ("paddle", "paddle_vl_16", "paddle_vl_18", "pp_structure_v3"):
                 dual_max = argd.get("dual_max_workers", 3)
                 max_workers = int(dual_max) if int(dual_max) > 0 else 3
             else:
@@ -2713,7 +2730,7 @@ class Api:
         # 3) 构建纠错提示，将Paddle识别与坐标作为上下文提供给AI
         language = local.get("language", "auto")
         provider_name = self.global_config.get("a_provider", self.global_config.get("provider", "openai"))
-        if provider_name in ("paddle", "paddle_vl_16", "pp_structure_v3"):
+        if provider_name in ("paddle", "paddle_vl_16", "paddle_vl_18", "pp_structure_v3"):
             # Paddle 在线服务自带检测+识别，整图调用一次 API 即可
             # 裁剪小图逐一发送会导致版面分析模型(PP-StructureV3/PaddleOCR-VL)返回空结果，
             # 且 N 次异步请求极其缓慢；改为整图识别后按行顺序匹配到本地检测框
@@ -2969,7 +2986,7 @@ class Api:
                 self._current_output_format = output_format
                 provider_name = self.global_config.get("a_provider", self.global_config.get("provider", "openai"))
                 # markdown格式：PaddleOCR-VL/StructureV3/面壁智能原生支持markdown，直接调用API获取
-                if output_format == 'markdown' and provider_name in ('paddle_vl_16', 'pp_structure_v3', 'modelbest'):
+                if output_format == 'markdown' and provider_name in ('paddle_vl_16', 'paddle_vl_18', 'pp_structure_v3', 'modelbest'):
                     processed_base64 = self._preprocess_image(imageBase64)
                     result = self._run_ocr(processed_base64, {"output_format": "markdown", "language": local.get("language", "auto")})
                 # 面壁智能：文档解析模型自带真实坐标块，无需本地检测+裁剪，整图直出坐标
@@ -3149,7 +3166,7 @@ class Api:
             return self._send_mineru_request(image_base64)
         if provider_name == "glm_ocr":
             return self._send_glm_ocr_request(image_base64)
-        if provider_name in ("paddle", "paddle_vl_16", "pp_structure_v3"):
+        if provider_name in ("paddle", "paddle_vl_16", "paddle_vl_18", "pp_structure_v3"):
             return self._send_paddle_async_request(image_base64)
         if provider_name == "nvidia_nim":
             return self._send_nvidia_nim_request(image_base64, prompt)
@@ -3288,7 +3305,7 @@ class Api:
                 if cfg_key in local_cfg:
                     optional_payload[api_key] = bool(local_cfg[cfg_key])
 
-        elif provider_name == "paddle_vl_16":
+        elif provider_name in ("paddle_vl_16", "paddle_vl_18"):
             paddle_keys_bool = [
                 ("useLayoutDetection", "paddle_use_layout_detection"),
                 ("useChartRecognition", "paddle_use_chart_recognition"),
@@ -3313,6 +3330,10 @@ class Api:
                         optional_payload[api_key] = float(local_cfg[cfg_key])
                     except (ValueError, TypeError):
                         pass
+            # 1.8 独有：PP-DocLayoutV4 页面几何矫正（平移/旋转/错切/透视），置信度或形变角
+            # 未达阈值时服务端自动降级。仅发送用户显式设置过的值。
+            if provider_name == "paddle_vl_18" and "paddle_use_layout_deform" in local_cfg:
+                optional_payload["useLayoutDeform"] = bool(local_cfg["paddle_use_layout_deform"])
 
         elif provider_name == "pp_structure_v3":
             paddle_keys = [
@@ -3386,6 +3407,11 @@ class Api:
 
         timeout = getattr(self.http_client, 'timeout', 30)
         max_wait = max(60, timeout * 4)
+        # VL-1.8：服务端需排队，实测提交后约 3~15 分钟才开始处理（处理本身约 1 秒），
+        # 排队时长随同时提交的任务数波动。默认超时 30s 时 max_wait 仅 120s，会在排队阶段
+        # 误报超时，故对 1.8 单独放宽下限。
+        if provider_name == "paddle_vl_18":
+            max_wait = max(max_wait, 1800)
         poll_url = f"{job_url}/{job_id}"
         poll_headers = {
             "Authorization": f"Bearer {self.provider.api_key}",

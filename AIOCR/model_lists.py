@@ -134,6 +134,7 @@ PROVIDER_LIST_RULES = {
     "mineru": None,  # MinerU 无模型列表端点（model_version 固定枚举）
     "paddle": None,
     "paddle_vl_16": None,
+    "paddle_vl_18": None,
     "pp_structure_v3": None,
 }
 

@@ -111,6 +111,10 @@ PROVIDER_CONFIGS = {
         "api_base": "https://paddleocr.aistudio-app.com",
         "model": "PaddleOCR-VL-1.6",
     },
+    "paddle_vl_18": {
+        "api_base": "https://paddleocr.aistudio-app.com",
+        "model": "PaddleOCR-VL-1.8",
+    },
     "pp_structure_v3": {
         "api_base": "https://paddleocr.aistudio-app.com",
         "model": "PP-StructureV3",
@@ -236,6 +240,7 @@ globalOptions = {
             ["modelbest", tr("面壁智能 (ModelBest)")],
             ["paddle", "PaddleOCR (在线)"],
             ["paddle_vl_16", "PaddleOCR-VL-1.6 (在线)"],
+            ["paddle_vl_18", "PaddleOCR-VL-1.8 (在线)"],
             ["pp_structure_v3", "PP-StructureV3 (在线)"],
             ["longcat", "Longcat AI"],
             ["agnes", "Agnes"],
@@ -804,6 +809,27 @@ globalOptions = {
         "toolTip": tr("PaddleOCR-VL-1.6异步API基础地址，默认：https://paddleocr.aistudio-app.com"),
         "advanced": True,
     },
+    # PaddleOCR-VL-1.8 在线配置（异步解析模式；与 1.6 同一 API，Token 通用）
+    "paddle_vl_18_api_key": {
+        "title": tr("PaddleOCR-VL-1.8 Token"),
+        "default": "",
+        "type": "text",
+        "toolTip": tr("请输入AI Studio的Access Token（从 https://aistudio.baidu.com/account/accessToken 获取）"),
+    },
+    "paddle_vl_18_model": {
+        "title": tr("PaddleOCR-VL-1.8 模型"),
+        "default": "PaddleOCR-VL-1.8",
+        "type": "text",
+        "toolTip": tr("PaddleOCR-VL-1.8模型名称，如：PaddleOCR-VL-1.8"),
+        "advanced": True,
+    },
+    "paddle_vl_18_api_base": {
+        "title": tr("PaddleOCR-VL-1.8 API地址"),
+        "default": "https://paddleocr.aistudio-app.com",
+        "type": "text",
+        "toolTip": tr("PaddleOCR-VL-1.8异步API基础地址，默认：https://paddleocr.aistudio-app.com"),
+        "advanced": True,
+    },
     # PP-StructureV3 在线配置（异步解析模式）
     "pp_structure_v3_api_key": {
         "title": tr("PP-StructureV3 Token"),
@@ -892,6 +918,7 @@ localOptions = {
             ["modelbest", tr("面壁智能 (ModelBest)")],
             ["paddle", "PaddleOCR (在线)"],
             ["paddle_vl_16", "PaddleOCR-VL-1.6 (在线)"],
+            ["paddle_vl_18", "PaddleOCR-VL-1.8 (在线)"],
             ["pp_structure_v3", "PP-StructureV3 (在线)"],
             ["longcat", "Longcat AI"],
             ["agnes", "Agnes"],
@@ -1049,12 +1076,12 @@ localOptions = {
     "paddle_use_layout_detection": {
         "title": tr("版面区域检测"),
         "default": False,
-        "toolTip": tr("【仅VL-1.6】自动检测文档中不同区域并排序。"),
+        "toolTip": tr("【仅VL-1.6/1.8】自动检测文档中不同区域并排序。"),
     },
     "paddle_use_chart_recognition": {
         "title": tr("图表识别"),
         "default": False,
-        "toolTip": tr("【VL-1.6/V3】自动解析图表（柱状图、饼图等）并转换为表格。"),
+        "toolTip": tr("【VL-1.6/1.8/V3】自动解析图表（柱状图、饼图等）并转换为表格。"),
     },
     "paddle_use_formula_recognition": {
         "title": tr("公式识别"),
@@ -1069,31 +1096,36 @@ localOptions = {
     "paddle_prettify_markdown": {
         "title": tr("Markdown美化"),
         "default": True,
-        "toolTip": tr("【仅VL-1.6】启用Markdown格式美化输出。"),
+        "toolTip": tr("【仅VL-1.6/1.8】启用Markdown格式美化输出。"),
     },
     "paddle_repetition_penalty": {
         "title": tr("重复惩罚参数"),
         "default": 1.0,
         "min": 1.0,
         "max": 2.0,
-        "toolTip": tr("【仅VL-1.6】重复惩罚参数(1.0-2.0)，用于减少重复输出。"),
+        "toolTip": tr("【仅VL-1.6/1.8】重复惩罚参数(1.0-2.0)，用于减少重复输出。"),
     },
     "paddle_temperature": {
         "title": tr("温度参数"),
         "default": 0.1,
         "min": 0.0,
         "max": 1.0,
-        "toolTip": tr("【仅VL-1.6】温度参数(0.0-1.0)，控制输出的随机性。"),
+        "toolTip": tr("【仅VL-1.6/1.8】温度参数(0.0-1.0)，控制输出的随机性。"),
     },
     "paddle_relevel_titles": {
         "title": tr("标题重分级"),
         "default": False,
-        "toolTip": tr("【仅VL-1.6】启用标题重分级功能，自动调整标题层级。"),
+        "toolTip": tr("【仅VL-1.6/1.8】启用标题重分级功能，自动调整标题层级。"),
     },
     "paddle_merge_tables": {
         "title": tr("表格合并"),
         "default": False,
-        "toolTip": tr("【仅VL-1.6】启用表格合并功能，合并跨页或分割的表格。"),
+        "toolTip": tr("【仅VL-1.6/1.8】启用表格合并功能，合并跨页或分割的表格。"),
+    },
+    "paddle_use_layout_deform": {
+        "title": tr("版面几何矫正"),
+        "default": False,
+        "toolTip": tr("【仅VL-1.8】启用PP-DocLayoutV4页面几何矫正（平移、旋转、错切、透视），适用于拍照畸变的文档；置信度或形变角度不足时自动跳过。截图无需开启。"),
     },
 }
 
