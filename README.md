@@ -1,6 +1,6 @@
 ﻿# Umi-OCR AI OCR 插件 / Umi-OCR AI OCR Plugin
 
-[中文说明](#中文说明) | [English](#english)
+**中文** | [English](README_EN.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/hiroi-sora/Umi-OCR?style=social)](https://github.com/hiroi-sora/Umi-OCR)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -426,59 +426,3 @@
 如果这个插件对您有帮助，请考虑：给项目点个星⭐、分享给更多需要的人、提供反馈和建议、参与项目贡献。
 
 **感谢使用 Umi-OCR 多厂商 AI OCR 插件！**
-
----
-
-## English
-
-### Overview
-
-This plugin brings **31 mainstream AI providers** (both cloud and local offline vision APIs) to **Umi-OCR** as a high-accuracy, multi-language companion to offline OCR. Every provider's model field in Global Settings is a **dropdown menu** with live online model list fetching (and full manual custom model input support).
-
-### About Umi-OCR
-
-**Umi-OCR** is a free, open-source, batch-capable offline OCR application built on PaddleOCR, featuring a friendly GUI, multi-language support, plugin extensibility, and cross-platform support (Windows / Linux).
-
-### Supported Providers
-
-- **Cloud Providers (selected highlights)**:
-  - **SiliconFlow** (`PaddlePaddle/PaddleOCR-VL-1.5` free & recommended, `Qwen/Qwen3-VL-32B-Instruct`)
-  - **Alibaba Bailian** (`qwen3-vl-235b-a22b-instruct`, `qwen-vl-ocr`, `qwen3.7-plus`)
-  - **ZhipuAI** (`GLM-4.6V` / `GLM-OCR`), **Doubao** (`doubao-seed-2-0-pro` / `doubao-seed-2-1-pro`)
-  - **OpenAI** (`gpt-5.5`), **Google Gemini** (`gemini-3.5-pro` / `gemini-3.5-flash`), **xAI Grok** (`grok-4.2`)
-  - **OpenRouter**, **Groq**, **ModelScope**, **Tencent Hunyuan**, **Mistral AI** (`mistral-ocr-4-0`)
-  - **ModelBest** (`MiniCPM-OCR-1.0` with native Markdown & real bounding boxes, sync/async)
-  - **Intern (Shanghai AI Lab)** (`https://discovery-api.intern-ai.org.cn/v1`, `intern-s2-preview` / `intern-s1-pro`)
-  - **Kimi (Moonshot)**, **NVIDIA NIM**, **Xiaomi MiMo**, **Longcat AI**, **Agnes**, **iFlytek MaaS** (`xoppaddleocrv16`, `xophunyuanocr`)
-  - **Baidu PaddleOCR** (`PP-OCRv6` / `PaddleOCR-VL-1.6` / `PaddleOCR-VL-1.8` / `PP-StructureV3`) & **MinerU**
-  - **Custom OpenAI-Compatible** (vLLM, One API, new-api, self-hosted proxies via `{base_url}/chat/completions`)
-- **Local Offline Providers** (custom base URL supported):
-  - **Ollama** (`http://localhost:11434/api`), **LM Studio** (`http://localhost:1234/v1`), **llama.cpp** (`http://localhost:8080/v1`, optional API key)
-
-### Key Features
-- High-accuracy multi-language vision OCR (preserving Simplified/Traditional Chinese variants without auto-conversion)
-- **31 AI providers** with unified switching and one-time global configuration
-- **Online model dropdowns** with local caching (`model_lists_cache.json`) and custom manual model input (enable **Advanced** toggle in Global Settings to reveal `* Custom Model`)
-- **Dual-channel mode** (local ONNX PP-OCRv6 detector + AI recognition) and **native bounding boxes** for document-parse models like MiniCPM-OCR-1.0
-- **Markdown output**, custom prompts, HTTP/SOCKS5 proxy, concurrency control, token-bucket **rate limiting**, **API key pooling** (round-robin), and exponential backoff retry on HTTP 429
-
-### Installation
-1. Install [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) v2.0+.
-2. Download the latest release from [Releases](https://github.com/EatWorld/UmiOCR-AI-OCR-Plugin/releases).
-3. Extract the `AIOCR` folder into `UmiOCR-data/plugins/`.
-4. Restart Umi-OCR and select **"AI OCR（云端）"** as your OCR engine.
-
-### Important Notes
-- **Privacy**: Images are sent directly to your configured provider's API (or stay 100% local with Ollama / LM Studio / llama.cpp). The plugin author never receives your images or keys.
-- **API Cost & Limits**: Cloud APIs may bill per usage and enforce RPM/daily quotas; adjust max image size, concurrency, and rate limit accordingly.
-- **Linux / macOS Dual-Channel**: The bundled local ONNX detector is Windows-only; Linux/macOS automatically falls back to direct AI output unless `onnxruntime` and `opencv-python` are installed manually.
-
-### Recent Releases
-- **v3.2.0**: Added **PaddleOCR-VL-1.8 (Online)** platform with PP-DocLayoutV4 layout analysis and geometric dewarping toggle (`useLayoutDeform`).
-- **v3.1.0**: Added **ModelBest (MiniCPM-OCR-1.0)**; upgraded all model fields to dropdowns with live online fetching & hot refresh; updated Intern API endpoint to `https://discovery-api.intern-ai.org.cn/v1`.
-- **v3.0.7–v3.0.8**: Added Custom OpenAI-compatible provider (#35) and OpenCode Go / Zen gateways.
-- **v3.0.6**: Added token-bucket rate limiter, API key pool round-robin (#12), and Linux/macOS fallback fix (#28).
-- **v3.0.0**: Upgraded local detector to ONNX PP-OCRv6 (~40 MB); added Tencent Hunyuan.
-
-### Support
-If you find this plugin helpful, please give it a star ⭐, share it, or open an issue/PR!
